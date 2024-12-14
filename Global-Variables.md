@@ -30,7 +30,7 @@ The following global variables have been identified:
 |              | 0x00ffe97a |           | Also_Relative_Fill?                                                  |
 |              | 0x00ffea64 | mm        | KL__TOG_NIVEAU_calculated                                            |
 |              | 0x00ffea84 | degrees C | KF_TOG_TEMP_Calculated                                               |
-| tog_h        | 0x00ffea6e |           |                                                                      |
+| tog_h        | 0x00ffea6e | msec      |                                                                      |
 |              | 0x00ffecf8 | %         |                                                                      |
 |              | 0x00ffed7c | degrees C |                                                                      |
 | n            | 0x00ffedce | rpm       |                                                                      |
