@@ -1,7 +1,6 @@
 The following global variables have been identified:
 
-# Master Binary Global Variables
-
+# Master Binary  
 | Variable     | Address    | Units     | Notes                                                                |
 | ------------ | ---------- | --------- | -------------------------------------------------------------------- |
 | p_umg        | 0x00ff8082 | mbar      | ambient pressure in mbar                                             |
