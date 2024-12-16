@@ -3,6 +3,7 @@ The following global variables have been identified:
 # Master Binary  
 | Variable     | Address    | Units     | Notes                                                                |
 | ------------ | ---------- | --------- | -------------------------------------------------------------------- |
+|              | 0x00003ffc |           | memory location in boot loader appears to identify Master vs Slave   |
 | p_umg        | 0x00ff8082 | mbar      | ambient pressure in mbar                                             |
 | lfr_nsoll    | 0x00ff81c2 |           |                                                                      |
 |              | 0x00ff821c |           | tz_calculated_with_tkorr_adjustment                                  |
