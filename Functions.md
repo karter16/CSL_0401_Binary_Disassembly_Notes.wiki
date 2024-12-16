@@ -1,5 +1,8 @@
 ## Master Functions
 
-| Function Name | Address  | Notes                                                               |
-|---------------|----------|---------------------------------------------------------------------|
-|               |0x0002d2e8|Appears to be the function that calculates oil level etc. for the CSL|
+| Function Name | Address  | Notes                                                                              |
+|---------------|----------|------------------------------------------------------------------------------------|
+|               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds|
+|               |0x0002c1e2|It seems that this function re-evaluates the current Operating Mode. Timed loop?    |
+|               |0x0002d2e8|Appears to be the function that calculates oil level etc. for the CSL               |
+
