@@ -1,13 +1,14 @@
 ## Master Functions
 
-| Function Name | Address  | Notes                                                                              |
-|---------------|----------|------------------------------------------------------------------------------------|
-|               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds|
-|               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                   |
-|               |0x0002abde|tz (ignition) related, retrieves the current map value based on operating mode      |              
-|               |0x0002acd6|Seems to be the Lambda sensor aging function (pg. 250 of the funktionsrahmen)       |
-|               |0x0002c1e2|It seems that this function re-evaluates the current Operating Mode. Timed loop?    |
-|               |0x0002d2e8|Appears to be the function that calculates oil level etc. for the CSL               |
-|               |0x00040974|One of the curve lookup functions. Need to ID which one this is                     |
-|               |0x00040ad6|One of the table lookup functions. Need to ID which one this is                     |
+| Function Name | Address  | Notes                                                                                           |
+|---------------|----------|-------------------------------------------------------------------------------------------------|
+|               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds             |
+|               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                                |
+|               |0x0002abde|tz (ignition) related, retrieves the current map value based on operating mode                   |              
+|               |0x0002acd6|Seems to be the Lambda sensor aging function (pg. 250 of the funktionsrahmen)                    |
+|               |0x0002c1e2|It seems that this function re-evaluates the current Operating Mode. Timed loop?                 |
+|               |0x0002d2e8|Appears to be the function that calculates oil level etc. for the CSL                            |
+|               |0x0002f78a|Function possibly evaluates conditions to set MIL Malfunction Indicator Light/Check Engine Light |
+|               |0x00040974|One of the curve lookup functions. Need to ID which one this is                                  |
+|               |0x00040ad6|One of the table lookup functions. Need to ID which one this is                                  |
 
