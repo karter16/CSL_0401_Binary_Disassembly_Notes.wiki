@@ -10,6 +10,7 @@
 |               |0x0002d2e8|Appears to be the function that calculates oil level etc. for the CSL                            |
 |               |0x0002f78a|Function possibly evaluates conditions to set MIL Malfunction Indicator Light/Check Engine Light |
 |               |0x00035526|Looks like it iterates through 128 DTCs and does something                                       |
+|               |0x000355b2|Loads key values into an array defined by the function parameter                                 |
 |               |0x00040974|One of the curve lookup functions. Need to ID which one this is                                  |
 |               |0x00040ad6|One of the table lookup functions. Need to ID which one this is                                  |
 
