@@ -9,7 +9,7 @@ The following global variables have been identified:
 |              | 0x00ff8096 | km/h      |                                                                      |
 | lfr_nsoll    | 0x00ff81c2 |           |                                                                      |
 |              | 0x00ff81c4 | rpm       |                                                                      |
-|              | 0x00ff81ec |           | this appears as though it may be some sort of factor related to kat heating|
+|              | 0x00ff81ec |           | this appears as though it may be some sort of factor related to kat heating. It seems to be used as a multiplier where Kath adjustments are applied.|
 |              | 0x00ff821c |           | tz_calculated_with_tkorr_adjustment                                  |
 |              | 0x00ff821e |           | tz_min_calculated                                                    |
 |              | 0x00ff8250 |           | gear                                                                 |
