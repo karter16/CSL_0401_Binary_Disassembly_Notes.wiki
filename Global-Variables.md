@@ -19,7 +19,8 @@ The following global variables have been identified:
 | md_min_start | 0x00ffd88e | Nm        | KF_MD_MIN_START_Calculated                                           |
 |              | 0x00ffd894 | rpm       | KL_MD_MIN_DN_HYP_Calculated                                          |
 |              | 0x00ffd8a0 | factor    |                                                                      |
-|              | 0x00ffd8b0 | Nm        |                                                                      |
+| d_mdr        | 0x00ffd8ae | %/s       |                                                                      |
+|              | 0x00ffd8b0 | Nm        | md_fw?                                                               |
 |              | 0x00ffd8e4 | Nm        | KF_MD_MAX_MD_IND_OPT_Calculated                                      |
 |              | 0x00ffd8e8 | factor    |                                                                      |
 |              | 0x00ffd932 | Nm        |                                                                      |
@@ -30,8 +31,11 @@ The following global variables have been identified:
 |              | 0x00ffe652 | degrees   | KL_DYN_TZ_KR_Calculated                                              |
 |              | 0x00ffe658 | ms/Segm   | KL_DYN_TRIGGER_DBGR_calculated                                       |
 |              | 0x00ffe65a | ms/Segm   | KL_DYN_TRIGGER_KR_calculated                                         |
+| edk_p        | 0x00ffe672 | %tv       |                                                                      |
+| edk_vorst    | 0x00ffe67a | %tv       |                                                                      |
 | pwg          | 0x00ffe6ce |           |                                                                      |
 |              | 0x00ffe6d0 |           | also pwg?                                                            |
+| edk_s        | 0x00ffe6fa | %         | edk_soll?                                                            |
 |              | 0x00ffe6fc |           | EGAS_MAX_WDK_Calculated                                              |
 |              | 0x00ffe8e2 |           | Appears to be some sort of operating mode bit flag                   |
 |              | 0x00ffe8e4 |           | KL_BZ_N_START_EXIT_Calculated                                        |
