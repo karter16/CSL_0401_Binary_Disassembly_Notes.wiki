@@ -2,6 +2,7 @@
 
 | Function Name | Address  | Notes                                                                                           |
 |---------------|----------|-------------------------------------------------------------------------------------------------|
+|               |0x000003e8|Sets up the SIM (System Integration Module)                                                      |
 |               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds             |
 |               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                                |
 |               |0x0002abde|tz (ignition) related, retrieves the current map value based on operating mode                   |              
