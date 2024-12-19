@@ -6,6 +6,7 @@
 |               |0x00011472|Appears to read/write variables from/to the shared memory space between Master and slave         |
 |               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds             |
 |               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                                |
+|               |0x0001dd56|Determines which variable speed segments on the dash to illuminate based on oil temp             |
 |               |0x0002abde|tz (ignition) related, retrieves the current map value based on operating mode                   |              
 |               |0x0002acd6|Seems to be the Lambda sensor aging function (pg. 250 of the funktionsrahmen)                    |
 |               |0x0002c1e2|It seems that this function re-evaluates the current Operating Mode. Timed loop?                 |
