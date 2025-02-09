@@ -2,6 +2,8 @@ There are a number of as yet unidentified Maps, Curves and Parameters in the '04
 
 Note: Start Address is the address as per the program binary. When locating in the partial binary it is necessary to offset the address appropriately for the Master and Slave.
 
+# Master Binary
+
 | Name                                                        | Type      | Location | # Rows | # Columns | x units                                           | y units | z units | Notes |
 |-------------------------------------------------------------|-----------|----------|--------|-----------|---------------------------------------------------|---------|---------|-------|
 | Unknown_0401_Specific_KL_MD_???                 | Curve     | 00089840 |      4 | N/A       | P_UMG_Filter                                      |         | N/A     |       |
