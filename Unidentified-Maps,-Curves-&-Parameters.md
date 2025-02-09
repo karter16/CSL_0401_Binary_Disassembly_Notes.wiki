@@ -4,8 +4,8 @@ Note: Start Address is the address as per the program binary. When locating in t
 
 | Name                                                        | Type      | Location | # Rows | # Columns | x units                                           | y units | z units | Notes |
 |-------------------------------------------------------------|-----------|----------|--------|-----------|---------------------------------------------------|---------|---------|-------|
-| Unknown_0401_Specific_KL_MD_???DAT_00089840                 | Curve     | 00089840 |      4 | N/A       | P_UMG_Filter                                      |         | N/A     |       |
-| Unknown_K_LFR_NSOLL_???_DAT_00089a4c                        | Parameter | 00089a4c |        |           |                                                   |         |         |       |
+| Unknown_0401_Specific_KL_MD_???                 | Curve     | 00089840 |      4 | N/A       | P_UMG_Filter                                      |         | N/A     |       |
+| Unknown_K_LFR_NSOLL_???                        | Parameter | 00089a4c |        |           |                                                   |         |         |       |
 | Unknown_K_KA_P_UMG_(safe_value?)_DAT_0008a6c5               | Parameter | 0008a6c5 |        |           |                                                   |         |         |       |
 | Unknown_0401_Specific_K_DAT_0008a97a                        | Parameter | 0008a97a |        |           |                                                   |         |         |       |
 | Unknown_0401_Specific_K_DAT_0008a97c                        | Parameter | 0008a97c |        |           |                                                   |         |         |       |
