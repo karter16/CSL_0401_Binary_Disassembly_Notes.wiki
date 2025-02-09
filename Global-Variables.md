@@ -1,4 +1,6 @@
-The following global variables have been identified:
+The following global variables have been identified. Note that these global variable names have been identified from multiple sources and it is possible that some are not correct/have been renamed along the way.
+
+Global Variable names which have been deduced are in Pascal Case with underscores to identify them.
 
 # Master Binary  
 | Name                                                      | Location | Units | Notes                                                                                                                                                |   |
