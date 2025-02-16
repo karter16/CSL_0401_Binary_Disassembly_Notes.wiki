@@ -1,9 +1,12 @@
 ## Master Functions
 
+Note: Function names in all caps are known (from documentation, etc.) to be the exact function name. Function names in lowercase or mixed case are best-guesses.
+
 | Function Name | Address  | Notes                                                                                           |
 |---------------|----------|-------------------------------------------------------------------------------------------------|
 |               |0x000003e8|Sets up the SIM (System Integration Module)                                                      |
 |               |0x00011472|Appears to read/write variables from/to the shared memory space between Master and slave         |
+|task_10ms      |0x00012e14|The 10ms task                                                                                    |
 |               |0x0001a8a4|Seems to be a function that validates that the CSL MAP sensor value is within bounds             |
 |               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                                |
 |               |0x0001dd56|Determines which variable speed segments on the dash to illuminate based on oil temp             |
