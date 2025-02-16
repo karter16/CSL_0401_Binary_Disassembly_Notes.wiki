@@ -8,6 +8,8 @@
 |               |0x0001a9d2|Seems to be the function that determines the current AlphaN value                                |
 |               |0x0001dd56|Determines which variable speed segments on the dash to illuminate based on oil temp             |
 |               |0x0001ddfc|Seems to be a variation on 0x0001dd56. Unsure yet why there are two different functions          |
+|egas_soll_berech|0x00022934|Final calculation of egas_soll                                                                  |
+|egas_soll_bestimm|0x00022cd4|Determines in what way the target egas value should be calculated                              |
 |               |0x0002abde|tz (ignition) related, retrieves the current map value based on operating mode                   |              
 |               |0x0002acd6|Seems to be the Lambda sensor aging function (pg. 250 of the funktionsrahmen)                    |
 |               |0x0002c1e2|It seems that this function re-evaluates the current Operating Mode. Timed loop?                 |
