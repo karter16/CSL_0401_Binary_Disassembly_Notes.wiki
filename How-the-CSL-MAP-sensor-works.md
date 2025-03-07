@@ -5,3 +5,11 @@ This change of course necessitates a different approach to some of the DME code.
 ### What is Relative Filling?
 Relative Filling is the amount of air and fuel entering the cylinders. An RF value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, RF is used widely by the DME.
 
+### How is Relative Filling calculated by a normal M3 with a MAF sensor?
+For the normal M3, ML (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with rf_ml_const and N(rpm) to calculate RF.
+
+### How is Relative Filling calculated by a CSL with a MAP sensor?
+For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure ML.
+To understand how the CSL does it let's start at the end, and work backwards.
+
+
