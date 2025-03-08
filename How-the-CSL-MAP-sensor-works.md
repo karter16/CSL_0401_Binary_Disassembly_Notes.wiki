@@ -5,13 +5,13 @@ The CSL variant of the E46 M3 utilizes a Manifold Absolute Pressure (MAP) sensor
 This change of course necessitates a different approach to some of the DME code. Specifically to the way RF (Relative Filling) is calculated.
 
 ## What is Relative Filling?
-Relative Filling is the amount of air and fuel entering the cylinders. An RF value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, RF is used widely by the DME.
+Relative Filling is the amount of air and fuel entering the cylinders. An `RF` value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, `RF` is used widely by the DME.
 
 ## How is Relative Filling calculated by a normal M3 with a MAF sensor?
-For the normal M3, ML (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with rf_ml_const and N(rpm) to calculate RF.
+For the normal M3, `ML` (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with `rf_ml_const` and `N`(rpm) to calculate `RF`.
 
 ## How is Relative Filling calculated by a CSL with a MAP sensor?
-For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure ML.
+For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure `ML`.
 To understand how the CSL does it let's start at the end, and work backwards.
 
 
@@ -21,23 +21,23 @@ To understand how the CSL does it let's start at the end, and work backwards.
 ## Input Variables
 * **m_720_map** (location: **0x00ffeee4**, units: **grams**) the total mass of air in the current cylinder charges for 720 degrees of crankshaft rotation (1 cycle).
 * **m_norm** (location: **0x00ffeeb4**, units: **grams**) the total mass of air the cylinders can hold at reference temperature (293K) and pressure (955mbar).
-* **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by m_720_map, results in RF.
-* **ml_720_akt_zyl** (location: **0x00ffeec8**, units: **none**) used to track the current cylinder being evaluated for calculation of ml_720[].
+* **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by `m_720_map`, results in `RF`.
+* **ml_720_akt_zyl** (location: **0x00ffeec8**, units: **none**) used to track the current cylinder being evaluated for calculation of `ml_720[]`.
 * **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
-* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) RF from the AlphaN tables corrected by TAN and P_UMG.
-* **rf_hfm1** (location: **0x00ffedea**, units: **none**) RF from HFM1 (MAF sensor). This appears to be left over from BMW's development/tuning and is not able to be used.
-* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) integral feedback loop component which is used to adjust RF based on the MAP pressure sensor readings and calculation of m_720_map.
-* **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**) RF adjustment factor based on current TABG (exhaust gas temperature).
-* **RF_TI_CONST** (location: **0x00ff81c8**, units: **none**) used in the calculation of TL (load signal).
-* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) error status byte which tracks if there are any WDK errors which impact RF calculation.
+* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) `RF` from the AlphaN tables corrected by `TAN` and `P_UMG`.
+* **rf_hfm1** (location: **0x00ffedea**, units: **none**) `RF` from `HFM1` (MAF sensor). This appears to be left over from BMW's development/tuning and is not able to be used.
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) integral feedback loop component which is used to adjust `RF` based on the MAP pressure sensor readings and calculation of `m_720_map`.
+* **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**) `RF` adjustment factor based on current `TABG` (exhaust gas temperature).
+* **RF_TI_CONST** (location: **0x00ff81c8**, units: **none**) used in the calculation of `TL` (load signal).
+* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) error status byte which tracks if there are any WDK errors which impact `RF` calculation.
 * **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**) engine status (e.g. ignition, starting, idle, partial load, full load, etc.).
 * **zyl_count** (location: **0x00ffe540**, **units: none**) the number of cylinders the engine has. This is hardcoded in the 0401 program code rather than stored as a parameter.
 
 ## Input Parameters
-* **k_ml_start** (location: **0xe5ea**, units: **kg/hr**) constant ML value to be used when the motor is starting
-* **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how RF is calculated.
-* **k_rf_start** (location: **0xe5e8**, units: **none**) constant RF value to be used when the motor is starting.
-* **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum ml_720 value used in the calculation of DAM.
+* **k_ml_start** (location: **0xe5ea**, units: **kg/hr**) constant `ML` value to be used when the motor is starting
+* **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how `RF` is calculated.
+* **k_rf_start** (location: **0xe5e8**, units: **none**) constant `RF` value to be used when the motor is starting.
+* **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum `ml_720` value used in the calculation of DAM.
 
 ## Output Variables
 * **DAM** (location: **0x00ff8080**, units: **none**) 
@@ -122,26 +122,26 @@ To understand how the CSL does it let's start at the end, and work backwards.
 ## Code Walkthrough
     rf_p_kad = (ushort)(((uint)m_norm_fakt * (int)m_720_map) / 65535);
 
-The function starts by calculating rf_p_kad which is relative filling calculated based purely on current manifold absolute pressure from p_kad (MAP sensor pressure). m_norm_fakt (1/grams) is multiplied by m_720_map (grams) and divided by 65535 as a conversion factor to get relative filling.
+The function starts by calculating `rf_p_kad` which is relative filling calculated based purely on current manifold absolute pressure from `p_kad` (MAP sensor pressure). `m_norm_fakt` (1/grams) is multiplied by `m_720_map` (grams) and divided by 65535 as a conversion factor to get relative filling(`RF`).
 
     if ((ZUSTAND_MOTOR & Start) == 0) {
         RF = rf_p_kad;
 
-The current state of the motor is checked and if the motor is not currently starting then RF is set to rf_p_kad.
+The current state of the motor is checked and if the motor is not currently starting then `RF` is set to `rf_p_kad`.
 
     if (rf_wdk_ed_st == 0) {
       if ((k_rf_cfg & 1) == 0) {
         if ((k_rf_cfg & 4) == 0) {
           rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
 
-A series of conditions are checked. Firstly rf_wdk_ed_st is tested to ensure that no WDK errors that would impact the accurate calculation of RF exist. Provided that is successful k_rf_cfg bits 0 and 2 are checked. If they are both 0, then rf_filter_korr (RF from AlphaN) is multiplied by rf_tabg_faktor (adjustment to RF based on TABG (exhaust gas temperature) and stored in the local variable rf_filter_korr_tabg.
+A series of conditions are checked. Firstly `rf_wdk_ed_st` is tested to ensure that no WDK errors that would impact the accurate calculation of `RF` exist. Provided that is successful `k_rf_cfg` bits 0 and 2 are checked. If they are both 0, then `rf_filter_korr` (RF from AlphaN) is multiplied by `rf_tabg_faktor` (adjustment to `RF` based on `TABG` (exhaust gas temperature) and stored in the local variable `rf_filter_korr_tabg`.
 
     if (rf_filter_korr_tabg < 0) {
       rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
     }
     RF = (ushort)(rf_filter_korr_tabg >> 10);
 
-rf_filter_korr_tabg is checked to ensure it's not negative, if it is an offset is applied (which effectively disappears when rf_filter_korr_tabg is right shifted by 10 to obtain RF). 
+`rf_filter_korr_tabg` is checked to ensure it's not negative, if it is an offset is applied (which effectively disappears when `rf_filter_korr_tabg` is right shifted by 10 to obtain `RF`). 
 
     if ((k_rf_cfg & 0x10) != 0) {
       rf_p_kad_i_temp = (int)rf_p_kad_i;
@@ -154,13 +154,13 @@ rf_filter_korr_tabg is checked to ensure it's not negative, if it is an offset i
       }
     }
 
-k_rf_cfg is again checked and if bit 4 is set then RF is adjusted by rf_p_kad_i (integral controller component). rf_p_kad_i is checked to ensure it's not negative and an offset is applied if required (again which disappears when rf_p_kad_i is right shifted by 6). RF (tabg adjusted) is added to rf_p_kad_i to obtain a final RF value (which is adjusted based on MAP sensor). RF is checked to ensure it's not negative, and if it is it's set to zero (can't have negative RF).
+`k_rf_cfg` is again checked and if bit 4 is set then `RF` is adjusted by `rf_p_kad_i` (integral controller component). `rf_p_kad_i` is checked to ensure it's not negative and an offset is applied if required (again which disappears when `rf_p_kad_i` is right shifted by 6). `RF` (tabg adjusted) is added to `rf_p_kad_i` to obtain a final `RF` value (which is adjusted based on MAP sensor). `RF` is checked to ensure it's not negative, and if it is it's set to zero (can't have negative `RF`).
 
     else {
       RF = rf_hfm1;
     }
 
-If k_rf_cfg bit 2 was not set to 0 then instead RF is obtained from rf_hfm1 which is RF calculated based on MAF sensor. The 0401 program retains this option (presumably from BMW's development and testing), however it is not useable in practice as the CSL has no MAF sensor and the HFM1 A/D converter is repurposes for the CSL intake flap potentiometer.
+If `k_rf_cfg` bit 2 was not set to 0 then instead `RF` is obtained from `rf_hfm1` which is RF calculated based on MAF sensor. The 0401 program retains this option (presumably from BMW's development and testing), however it is not useable in practice as the CSL has no MAF sensor and the HFM1 A/D converter is repurposes for the CSL intake flap potentiometer.
 
     else {
       if (rf_wdk_ed_st == 1) {
@@ -172,18 +172,18 @@ If k_rf_cfg bit 2 was not set to 0 then instead RF is obtained from rf_hfm1 whic
       }
     }
 
-If a WDK error does exist which impacts RF calculation then RF is derived directly from rf_filter_korr (RF from AlphaN) adjusted by rf_tabg_faktor.
+If a WDK error does exist which impacts `RF` calculation then `RF` is derived directly from `rf_filter_korr` (RF from AlphaN) adjusted by `rf_tabg_faktor`.
 
     ML = (word)(((uint)N * ((int)((uint)RF * (uint)m_norm) / 1000)) / 25000);
 
-Next ML (air mass flow) is calculated using the RF value we've just calculated.
+Next `ML` (air mass flow) is calculated using the `RF` value we've just calculated.
 
     else {
         RF = k_rf_start;
         ML = k_ml_start;
       }
 
-If the motor is currently starting then RF and ML are set to default values as specified in k_rf_start and k_ml_start respectively.
+If the motor is currently starting then `RF` and `ML` are set to default values as specified in `k_rf_start` and `k_ml_start` respectively.
 
     if (RF < 0x4fb) {
       RF5 = (undefined)(RF / 5);
@@ -192,11 +192,11 @@ If the motor is currently starting then RF and ML are set to default values as s
       RF5 = 0xff;
     }
 
-RF5 is calculated by dividing RF by 5. RF5 is used by some of the original code-base and is used particularly for table lookups as it allows the entire RF range to be represented in a 1 byte value and was therefore used to save ROM space.
+`RF5` is calculated by dividing `RF` by 5. `RF5` is used by some of the original code-base and is used particularly for table lookups as it allows the entire `RF` range to be represented in a 1 byte value and was therefore used to save ROM space.
 
     TL = (undefined2)((int)((uint)RF_TI_CONST * (uint)RF) / 2000);
 
-TL is calculated by multiplying our RF value by RF_TI_CONST to obtain base injection time in ms.
+`TL` is calculated by multiplying our `RF` value by `RF_TI_CONST` to obtain base injection time in ms.
 
     ml_720_akt_zyl = ml_720_akt_zyl + 1;
     if (ml_720_akt_zyl == zyl_count) {
@@ -209,15 +209,15 @@ TL is calculated by multiplying our RF value by RF_TI_CONST to obtain base injec
       ml_720_min = ML;
     }
 
-ml_720[] is calculated every segment on a per-cylinder basis. To facilitate this ml_720_akt_zyl is used as a counter of "current cylinder" which is incremented each time rf_calc() runs. When ml_720_akt_zyl reaches zyl_count (the total number of cylinders the motor has) it is reset to 0.
+`ml_720[]` is calculated every segment on a per-cylinder basis. To facilitate this `ml_720_akt_zyl` is used as a counter of "current cylinder" which is incremented each time rf_calc() runs. When `ml_720_akt_zyl` reaches `zyl_count` (the total number of cylinders the motor has) it is reset to 0.
 
-d_ml_720 (the difference in ML now and ML from 720 crankshaft degrees ago is calculated.
-ml_720 for the current cylinder is updated to the latest ML.
-ml_720_min is set to the minimum ML segment value as specified by K_HFM_ML_SEG_MIN. If actual ML is larger than this then ml_720_min is updated to ML.
+`d_ml_720` (the difference in `ML` now and `ML` from 720 crankshaft degrees ago is calculated.
+`ml_720` for the current cylinder is updated to the latest `ML`.
+`ml_720_min` is set to the minimum `ML` segment value as specified by `K_HFM_ML_SEG_MIN`. If actual `ML` is larger than this then `ml_720_min` is updated to `ML`.
 
     DAM = (word)((int)((uint)N * (int)d_ml_720) / (int)(uint)ml_720_min);
     return;
 
-Which then provides for the calculation of DAM (Delta Air Mass) before the function returns.
+Which then provides for the calculation of `DAM` (Delta Air Mass) before the function returns.
 
 
