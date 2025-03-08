@@ -185,3 +185,39 @@ Next ML (air mass flow) is calculated using the RF value we've just calculated.
 
 If the motor is currently starting then RF and ML are set to default values as specified in k_rf_start and k_ml_start respectively.
 
+    if (RF < 0x4fb) {
+      RF5 = (undefined)(RF / 5);
+    }
+    else {
+      RF5 = 0xff;
+    }
+
+RF5 is calculated by dividing RF by 5. RF5 is used by some of the original code-base and is used particularly for table lookups as it allows the entire RF range to be represented in a 1 byte value and was therefore used to save ROM space.
+
+    TL = (undefined2)((int)((uint)RF_TI_CONST * (uint)RF) / 2000);
+
+TL is calculated by multiplying our RF value by RF_TI_CONST to obtain base injection time in ms.
+
+    ml_720_akt_zyl = ml_720_akt_zyl + 1;
+    if (ml_720_akt_zyl == zyl_count) {
+      ml_720_akt_zyl = 0;
+    }
+    d_ml_720 = ML - ml_720[ml_720_akt_zyl];
+    ml_720[ml_720_akt_zyl] = ML;
+    ml_720_min = K_HFM_ML_SEG_MIN;
+    if (K_HFM_ML_SEG_MIN < ML) {
+      ml_720_min = ML;
+    }
+
+ml_720[] is calculated every segment on a per-cylinder basis. To facilitate this ml_720_akt_zyl is used as a counter of "current cylinder" which is incremented each time rf_calc() runs. When ml_720_akt_zyl reaches zyl_count (the total number of cylinders the motor has) it is reset to 0.
+
+d_ml_720 (the difference in ML now and ML from 720 crankshaft degrees ago is calculated.
+ml_720 for the current cylinder is updated to the latest ML.
+ml_720_min is set to the minimum ML segment value as specified by K_HFM_ML_SEG_MIN. If actual ML is larger than this then ml_720_min is updated to ML.
+
+    DAM = (word)((int)((uint)N * (int)d_ml_720) / (int)(uint)ml_720_min);
+    return;
+
+Which then provides for the calculation of DAM (Delta Air Mass) before the function returns.
+
+
