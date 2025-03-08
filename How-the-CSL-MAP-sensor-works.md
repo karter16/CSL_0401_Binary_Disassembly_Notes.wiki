@@ -13,3 +13,19 @@ For the CSL the calculation of RF is more complicated because we have lost the M
 To understand how the CSL does it let's start at the end, and work backwards.
 
 
+## rf_calc()
+void rf_calc(void) runs in the segment task and updates the final relative filling (RF) value.
+
+### Input Variables
+* m_720_map (units: grams)
+* m_norm (units: grams)
+* m_norm_fakt (units: 1/grams)
+* N (units: rev/min)
+* num_cylinders (units: none)
+* rf_filter_korr (units: none)
+* rf_hfm1 (units: none)
+* rf_p_kad_i (units: none)
+* rf_tabg_faktor (units: none)
+* RF_TI_CONST
+* rf_wdk_ed_st (status byte)
+* ZUSTAND_MOTOR (status byte)
