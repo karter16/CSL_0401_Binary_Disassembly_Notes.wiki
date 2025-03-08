@@ -29,6 +29,9 @@ For the normal M3, `ML` (air mass) is taken directly from the HFM1 (MAF) sensor 
 ### How is Relative Filling calculated by a CSL with a MAP sensor?
 For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure `ML`. To understand how the CSL does it let's start at the end, and work backwards.
 
+### I see that there is an option to calculate RF based purely on the MAP sensor reading, why didn't BMW do this?
+I haven't tried it out yet to see what it's like, but without having done so my suspicion is that BMW probably found that it wasn't as responsive as the approach they ended up with. Under a sudden change in aq_rel (relative opening) it will take a small amount of time for the change in manifold vacuum to become measurable at the MAP sensor, whereas the AlphaN lookup determines the new nominal value almost instantly (within 1 segment). This means the RF calculation responds instantly to sudden throttle input changes while the integral component controller (still fairly quickly) catches up correcting error between nominal RF and actual RF based on measured conditions. I think BMW probably did it this way to get the best of both worlds.
+
 
 # rf_calc()
 `void rf_calc(void)` runs in the segment task and updates the final relative filling (RF) value.
@@ -55,13 +58,13 @@ For the CSL the calculation of RF is more complicated because we have lost the M
 * **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum `ml_720` value used in the calculation of DAM.
 
 ## Output Variables
-* **DAM** (location: **0x00ff8080**, units: **none**) 
-* **ML** (location: **0x00ffedd4**, units: **kg/hr**) 
-* **ml_720[]** (location: **0x00ffeeb8**, units: **kg/hr**) 
-* **RF** (location: **0x00ffeeca**, units: **none**)
-* **RF5** (location: **0x00ffedd8**, units: **none**)  
-* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) 
-* **TL** (location: **0x00ffedd2**, units: **ms**) 
+* **DAM** (location: **0x00ff8080**, units: **none**) Delta Air Mass - think of this as a derivative, its the change in air mass compared to 720 crankshaft degrees ago.
+* **ML** (location: **0x00ffedd4**, units: **kg/hr**) Air mass flow - how much air is flowing through the cylinders in a given amount of time.
+* **ml_720[]** (location: **0x00ffeeb8**, units: **kg/hr**) Air mass flow for a single 720 crankshaft degree cycle.
+* **RF** (location: **0x00ffeeca**, units: **none**) Relative Filling.
+* **RF5** (location: **0x00ffedd8**, units: **none**) RF/5, used in older portions of the code to save ROM space.
+* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) RF calculated directly based on the MAP sensor.
+* **TL** (location: **0x00ffedd2**, units: **ms**) TL - injection load base.
 
 ## Code Listing
     void rf_calc(void)
