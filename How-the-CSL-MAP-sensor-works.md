@@ -35,7 +35,7 @@ To understand how the CSL does it let's start at the end, and work backwards.
 
 ## Input Parameters
 * **k_ml_start** (location: **0xe5ea**, units: **kg/hr**) constant `ML` value to be used when the motor is starting
-* **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how `RF` is calculated.
+* **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how `RF` is calculated. Valid values: 0 = RF from AlphaN with TABG correction, 0x1 = RF from manifold absolute pressure, 0x4 = RF from HFM1 (MAF sensor), 0x10 = RF from AlphaN with TABG correction and MAP sensor integral controller correction.
 * **k_rf_start** (location: **0xe5e8**, units: **none**) constant `RF` value to be used when the motor is starting.
 * **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum `ml_720` value used in the calculation of DAM.
 
