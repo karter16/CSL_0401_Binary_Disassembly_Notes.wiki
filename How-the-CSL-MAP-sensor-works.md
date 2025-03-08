@@ -17,15 +17,21 @@ To understand how the CSL does it let's start at the end, and work backwards.
 void rf_calc(void) runs in the segment task and updates the final relative filling (RF) value.
 
 ### Input Variables
-* m_720_map (units: grams)
-* m_norm (units: grams)
-* m_norm_fakt (units: 1/grams)
-* N (units: rev/min)
-* num_cylinders (units: none)
-* rf_filter_korr (units: none)
-* rf_hfm1 (units: none)
-* rf_p_kad_i (units: none)
-* rf_tabg_faktor (units: none)
-* RF_TI_CONST
-* rf_wdk_ed_st (status byte)
-* ZUSTAND_MOTOR (status byte)
+* **m_720_map** (location: **0x00ffeee4**, units: **grams**)
+* **m_norm** (location: **0x00ffeeb4**, units: **grams**)
+* **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**)
+* **N** (location: **0x00ffedce**, units: **rev/min**)
+* **num_cylinders** (location: **0x00ffe540**, **units: none**)
+* **rf_filter_korr** (location: **0x00ffedee**, **units: none**)
+* **rf_hfm1** (location: **0x00ffedea**, units: **none**)
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**)
+* **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**)
+* **RF_TI_CONST** (location: **0x00ff81c8**, units: **none**)
+* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**)
+* **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**)
+
+### Input Parameters
+* k_ml_start 
+* k_rf_cfg
+* k_rf_start
+* 
