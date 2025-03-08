@@ -48,3 +48,73 @@ To understand how the CSL does it let's start at the end, and work backwards.
 * **rf_p_kad** (location: **0x00ffeeca**, units: **none**) 
 * **TL** (location: **0x00ffedd2**, units: **ms**) 
 
+## rf_calc() Code Listing
+    void rf_calc(void)
+    {
+      int rf_filter_korr_tabg_fakt;
+      int rf_p_kad_i_temp;
+      ushort ml_720_min;
+      short d_ml_720;
+  
+      rf_p_kad = (ushort)(((uint)m_norm_fakt * (int)m_720_map) / 65535);
+      if ((ZUSTAND_MOTOR & Start) == 0) {
+        RF = rf_p_kad;
+        if (rf_wdk_ed_st == 0) {
+          if ((k_rf_cfg & 1) == 0) {
+            if ((k_rf_cfg & 4) == 0) {
+              rf_filter_korr_tabg_fakt = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+              if (rf_filter_korr_tabg_fakt < 0) {
+                rf_filter_korr_tabg_fakt = rf_filter_korr_tabg_fakt + 0x3ff;
+              }
+              RF = (ushort)(rf_filter_korr_tabg_fakt >> 10);
+              if ((k_rf_cfg & 0x10) != 0) {
+                rf_p_kad_i_temp = (int)rf_p_kad_i;
+                if (rf_p_kad_i < 0) {
+                  rf_p_kad_i_temp = rf_p_kad_i_temp + 0x3f;
+                }
+                RF = (short)(rf_p_kad_i_temp >> 6) + RF;
+                if ((short)RF < 0) {
+                  RF = 0;
+                }
+              }
+            }
+            else {
+              RF = rf_hfm1;
+            }
+          }
+        }
+        else {
+          if (rf_wdk_ed_st == 1) {
+            rf_filter_korr_tabg_fakt = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+            if (rf_filter_korr_tabg_fakt < 0) {
+              rf_filter_korr_tabg_fakt = rf_filter_korr_tabg_fakt + 0x3ff;
+            }
+            RF = (ushort)(rf_filter_korr_tabg_fakt >> 10);
+          }
+        }
+        ML = (word)(((uint)N * ((int)((uint)RF * (uint)m_norm) / 1000)) / 25000);
+      }
+      else {
+        RF = k_rf_start;
+        ML = k_ml_start;
+      }
+      if (RF < 0x4fb) {
+        RF5 = (undefined)(RF / 5);
+      }
+      else {
+        RF5 = 0xff;
+      }
+      TL = (undefined2)((int)((uint)RF_TI_CONST * (uint)RF) / 2000);
+      ml_720_akt_zyl = ml_720_akt_zyl + 1;
+      if (ml_720_akt_zyl == zyl_count) {
+        ml_720_akt_zyl = 0;
+      }
+      d_ml_720 = ML - ml_720[ml_720_akt_zyl];
+      ml_720[ml_720_akt_zyl] = ML;
+      ml_720_min = K_HFM_ML_SEG_MIN;
+      if (K_HFM_ML_SEG_MIN < ML) {
+        ml_720_min = ML;
+      }
+      DAM = (word)((int)((uint)N * (int)d_ml_720) / (int)(uint)ml_720_min);
+      return;
+    }
