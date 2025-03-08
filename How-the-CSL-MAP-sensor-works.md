@@ -20,20 +20,16 @@ This is also false. The integral component controller is limited to prevent inte
 
 ## Other Questions
 
-**What is Relative Filling?** 
-
+**What is Relative Filling?**  
 Relative Filling is the amount of air and fuel entering the cylinders. An `RF` value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, `RF` is used widely by the DME.
 
-**How is Relative Filling calculated by a normal M3 with a MAF sensor?** 
-
+**How is Relative Filling calculated by a normal M3 with a MAF sensor?**  
 For the normal M3, `ML` (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with `rf_ml_const` and `N`(rpm) to calculate `RF`.
 
-**How is Relative Filling calculated by a CSL with a MAP sensor?** 
-
+**How is Relative Filling calculated by a CSL with a MAP sensor?**  
 For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure `ML`. To understand how the CSL does it let's start at the end, and work backwards.
 
-**I see that there is an option to calculate RF based purely on the MAP sensor reading, why didn't BMW do this?** 
-
+**I see that there is an option to calculate RF based purely on the MAP sensor reading, why didn't BMW do this?**  
 I haven't tried it out yet to see what it's like, but without having done so my suspicion is that BMW probably found that it wasn't as responsive as the approach they ended up with. Under a sudden change in aq_rel (relative opening) it will take a small amount of time for the change in manifold vacuum to become measurable at the MAP sensor, whereas the AlphaN lookup determines the new nominal value almost instantly (within 1 segment). This means the RF calculation responds instantly to sudden throttle input changes while the integral component controller (still fairly quickly) catches up correcting error between nominal RF and actual RF based on measured conditions. I think BMW probably did it this way to get the best of both worlds.
 
 
