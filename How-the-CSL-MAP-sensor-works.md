@@ -247,29 +247,29 @@ Which then provides for the calculation of `DAM` (Delta Air Mass) before the fun
 * **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**) engine status (e.g. ignition, starting, idle, partial load, full load, etc.).
 * **KATH_ST** (location: **0x00ff8237**, units: **status byte**) Activation flags for catalyst heating of the function modules.
 * **VAN_ED_ST** (location: **0x00ff81f2**, units: **status byte**) Vanos error status byte.
-* **P_UMG_DIAG_ST** (location: **0x00ffed3a**, units: **status byte**) P_UMG diagnostic status byte.
-* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) Identifies WDK errors that impact RF calculation, this value is zero if there are no issues.
+* **P_UMG_DIAG_ST** (location: **0x00ffed3a**, units: **status byte**) `P_UMG` diagnostic status byte.
+* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) Identifies WDK errors that impact `RF` calculation, this value is zero if there are no issues.
 * **RF_DYN_ST** (location: **0x00ff807f**, units: **status byte**) RF Dynamics status byte.
 * **SSP_DIAG_ST** (location: **0x00ffe969**, units: **status byte**) Secondary air pump diagnostic status byte.
 * **SYS_TIMERTICS_COUNTER** (location: **0x00ffe500**, units: **ms**) Current system timer - measured in ms.
-* **n_start_exit_time** (location: **0x00ffe8f4**, units: **ms**) Time since Motor left n_start_exit (motor RPM reached a speed at which the motor is considered to have started and reached idle).
-* **rf_p_kad_i_st** (location: **0x00ffeed6**, units: **status byte**) Status byte used by rf_p_kad_i_calc() to manage flow of the function.
+* **n_start_exit_time** (location: **0x00ffe8f4**, units: **ms**) Time since Motor left `n_start_exit` (motor RPM reached a speed at which the motor is considered to have started and reached idle).
+* **rf_p_kad_i_st** (location: **0x00ffeed6**, units: **status byte**) Status byte used by `rf_p_kad_i_calc()` to manage flow of the function.
 * **p_kvd_filter** (location: **0x00ffee0c**, units: **mbar**) Manifold vacuum pressure measured in mbar.
 * **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
-* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) RF calculated directly based on the MAP sensor.
+* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) `RF` calculated directly based on the MAP sensor.
 * **RF** (location: **0x00ffeeca**, units: **none**) Relative Filling.
-* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for RF correction based on MAP sensor. This is both an input (n-1) and output (n).
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for `RF` correction based on MAP sensor. This is both an input (n-1) and output (n).
 
 ## Input Parameters
-* **k_rf_p_kad_tmot_min** (location: **0xe5ec**, units: **degrees C**) Minimum TMOT (motor temperature) required for rf_p_kad_i to be updated.
-* **k_rf_p_kad_n_start_exit_time_min** (location: **0xe5ed**, units: **ms**) Minimum amount of time that must have passed since n_start_exit in order for rf_p_kad_i to be updated.
-* **kf_rf_p_kad_i_fakt_n_p_kvd** (location: **0xe638**, units: **none**) Table which returns rf_p_kad_i_fakt based on inputs of N and p_kvd. This is what drives updating of p_kad_i_fakt being active in partial load situations.
+* **k_rf_p_kad_tmot_min** (location: **0xe5ec**, units: **degrees C**) Minimum `TMOT` (motor temperature) required for `rf_p_kad_i` to be updated.
+* **k_rf_p_kad_n_start_exit_time_min** (location: **0xe5ed**, units: **ms**) Minimum amount of time that must have passed since `n_start_exit` in order for `rf_p_kad_i` to be updated.
+* **kf_rf_p_kad_i_fakt_n_p_kvd** (location: **0xe638**, units: **none**) Table which returns `rf_p_kad_i_fakt` based on inputs of `N` and `p_kvd`. This is what drives updating of `p_kad_i_fakt` being active in partial load situations.
 * **k_rf_p_kad_i_min** (location: **0xe5ee**, units: **none**) The minimum (maximum negative) value that the integral component controller can sum to.
 * **k_rf_p_kad_i_max** (location: **0xe5f0**, units: **none**) The maximum value that the integral component controller can sum to.
-* **k_rf_p_kad_wdk_ed_ibegr** (location: **0xe5f2**, units: **none**) In the event that there is a WDK error rf_p_kad_i is ramped to zero at the rate of k_rf_p_kad_wdk_ed_ibegr per 10ms.
+* **k_rf_p_kad_wdk_ed_ibegr** (location: **0xe5f2**, units: **none**) In the event that there is a WDK error `rf_p_kad_i` is ramped to zero at the rate of `k_rf_p_kad_wdk_ed_ibegr` per 10ms.
 
 ## Output Variables
-* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for RF correction based on MAP sensor. This is both an input (n-1) and output (n). 
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for `RF` correction based on MAP sensor. This is both an input (n-1) and output (n). 
 
 ## Code Listing
 
@@ -347,34 +347,34 @@ Which then provides for the calculation of `DAM` (Delta Air Mass) before the fun
          (((SSP_DIAG_ST & 2) == 0 && ((uint)k_rf_p_kad_n_start_exit_time_min <=
          (uint)(SYS_TIMERTICS_COUNTER - n_start_exit_time) >> 10)))) {
 
-The function starts by validating all of the criteria which must be true in order for rf_p_kad_i to be updated. TMOT (motor temperature) must be above the minimum specified in k_rf_p_kad_tmot_min, the motor must be running, there must be no KATH (Cat heating) in play, there must be no Vanos errors, P_UMG (ambient pressure) must be error free, there must be no WDK errors that affect RF calculation, RF dynamics must not be in play, Secondary air pump must be error free, and at least k_rf_p_kad_n_start_exit_time_min must have passed since the motor achieved n_start_exit (RPM at which the motor is considered to have started).
+The function starts by validating all of the criteria which must be true in order for rf_p_kad_i to be updated. `TMOT` (motor temperature) must be above the minimum specified in `k_rf_p_kad_tmot_min`, the motor must be running, there must be no KATH (Cat heating) in play, there must be no Vanos errors, `P_UMG` (ambient pressure) must be error free, there must be no WDK errors that affect `RF` calculation, RF dynamics must not be in play, Secondary air pump must be error free, and at least `k_rf_p_kad_n_start_exit_time_min` must have passed since the motor achieved n_start_exit (RPM at which the motor is considered to have started).
 
     rf_p_kad_i_st = rf_p_kad_i_st | 1;
     else {
       rf_p_kad_i_st = 0;
     }
 
-If the conditions are met then the code sets bit 0 of rf_p_kad_i_st to guide the subsequent function flow, otherwise bit 0 is cleared.
+If the conditions are met then the code sets bit 0 of `rf_p_kad_i_st` to guide the subsequent function flow, otherwise bit 0 is cleared.
 
     if ((rf_p_kad_i_st & 1) != 0) {
       p_kvd_filter_temp = p_kvd_filter;
 
-If rf_p_kad_i_st bit 0 is set then take a copy of p_kvd_filter (manifold vacuum pressure) and store it in the local variable p_kvd_filter_temp.
+If `rf_p_kad_i_st` bit 0 is set then take a copy of `p_kvd_filter` (manifold vacuum pressure) and store it in the local variable `p_kvd_filter_temp`.
 
     if ((short)p_kvd_filter < 0) {
       p_kvd_filter_temp = 0;
     }
 
-If p_kvd_filter is less than zero then set the local variable to zero - we aren't interested in situations where we have negative manifold vacuum.
+If `p_kvd_filter` is less than zero then set the local variable to zero - we aren't interested in situations where we have negative manifold vacuum.
 
     rf_p_kad_i_fakt_temp = kfu_wint(&kf_rf_p_kad_i_fakt_n_p_kvd.sizeX,N,p_kvd_filter_temp);
     rf_p_kad_i_fakt = (short)rf_p_kad_i_fakt_temp;
 
-Next the function looks up rf_p_kad_i_fakt from the table kf_rf_p_kad_i_fakt_n_p_kvd which takes as inputs N (rpm) and p_kvd_filter_temp (manifold vacuum). It returns the integral gain to be used based on the inputs. In the standard 0401 partial the table looks like this:
+Next the function looks up `rf_p_kad_i_fakt` from the table `kf_rf_p_kad_i_fakt_n_p_kvd` which takes as inputs `N` (rpm) and `p_kvd_filter_temp` (manifold vacuum). It returns the integral gain to be used based on the inputs. In the standard 0401 partial the table looks like this:
 
 <img width="323" alt="kf_rf_p_kad_i_fakt_n_p_kvd" src="https://github.com/user-attachments/assets/248a1cdb-b93e-4803-b03c-5013aa100263" />
 
-Where the x axis (columns) are N and the y axis (rows) are p_kvd_filter (manifold vacuum pressure).
+Where the x axis (columns) are N and the y axis (rows) are `p_kvd_filter` (manifold vacuum pressure).
 
     if (rf_p_kad_i_fakt == 0) {
       rf_p_kad_i_st = rf_p_kad_i_st | 2;
@@ -383,16 +383,16 @@ Where the x axis (columns) are N and the y axis (rows) are p_kvd_filter (manifol
       rf_p_kad_i_st = rf_p_kad_i_st & 0xfd;
     }
 
-If rf_p_kad_i_fakt is 0 then it means that we are outside the engine speed/vacuum range at which the integral controller is active. Bit 1 of rf_p_kad_i_st is set to guide function flow. Otherwise bit 1 is cleared.
+If `rf_p_kad_i_fakt` is 0 then it means that we are outside the engine speed/vacuum range at which the integral controller is active. Bit 1 of `rf_p_kad_i_st` is set to guide function flow. Otherwise bit 1 is cleared.
 
     if ((rf_p_kad_i_st & 2) == 0) {
       rf_p_kad_diff = ((uint)rf_p_kad - (uint)RF) * 64;
 
-If rf_p_kad_i_st bit 1 is not set then it means that the integral controller is active. rf_p_kad_diff is calculated which evaluates the difference between rf_p_kad (actual RF based purely on MAP sensor) and RF (the final rf from rf_calc()). The result is multiplied by 64 as a scaling factor.
+If `rf_p_kad_i_st` bit 1 is not set then it means that the integral controller is active. `rf_p_kad_diff` is calculated which evaluates the difference between `rf_p_kad` (actual `RF` based purely on MAP sensor) and `RF` (the final rf from `rf_calc()`). The result is multiplied by 64 as a scaling factor.
 
     rf_p_kad_i_10ms = (int)(rf_p_kad_diff * (rf_p_kad_i_fakt_temp & 0xffff)) >> 0x10;
 
-rf_p_kad_i_10ms is the contribution to rf_p_kad_i from the last 10ms since the function last run. It is calculated by multiplying the difference (rf_p_kad_diff) with the integral gain (rf_p_kad_i_fakt_temp). The result is right shifted 16 bits as a scaling factor.
+`rf_p_kad_i_10ms` is the contribution to `rf_p_kad_i` from the last 10ms since the function last run. It is calculated by multiplying the difference `rf_p_kad_diff` with the integral gain `rf_p_kad_i_fakt_temp`. The result is right shifted 16 bits as a scaling factor.
 
     if (rf_p_kad_i_10ms == 0) {
       if (0 < rf_p_kad_diff) {
@@ -403,11 +403,11 @@ rf_p_kad_i_10ms is the contribution to rf_p_kad_i from the last 10ms since the f
       }
     }
 
-rf_p_kad_i_10ms is evaluated to see if it is zero. If it is then it means the value was small (remember it's been right shifted by 16 bits so we've lost some detail). To combat this and to avoid rf_p_kad_i getting stuck the code checks rf_p_kad_diff and then increments or decrements rf_p_kad_i_10ms by 1 based on whether rf_p_kad_diff is greater than or less than zero. This ensures that the integral controller can continue to adjust for even small variances.
+`rf_p_kad_i_10ms` is evaluated to see if it is zero. If it is then it means the value was small (remember it's been right shifted by 16 bits so we've lost some detail). To combat this and to avoid `rf_p_kad_i` getting stuck the code checks `rf_p_kad_diff` and then increments or decrements `rf_p_kad_i_10ms` by 1 based on whether `rf_p_kad_diff` is greater than or less than zero. This ensures that the integral controller can continue to adjust for even small variances.
 
     rf_p_kad_i_[n+1] = rf_p_kad_i + rf_p_kad_i_10ms;
 
-This is the actual calculation of the integral component. An integral component remember is the sum of the error. Here we calculate the new value for rf_p_kad_i by adding rf_p_kad_i_10ms to it and storing the result in the local variable rf_p_kad_i_[n+1].
+This is the actual calculation of the integral component. An integral component remember is the sum of the error. Here we calculate the new value for `rf_p_kad_i` by adding `rf_p_kad_i_10ms` to it and storing the result in the local variable `rf_p_kad_i_[n+1]`.
 
     if (rf_p_kad_i_[n+1] < k_rf_p_kad_i_min) {
       rf_p_kad_i_[n+1] = (int)k_rf_p_kad_i_min;
@@ -416,11 +416,11 @@ This is the actual calculation of the integral component. An integral component 
       rf_p_kad_i_[n+1] = (int)k_rf_p_kad_i_max;
     }  
 
-Next the new integral component value is evaluated to ensure it is within the bounds set by k_rf_p_kad_i_min and k_rf_p_kad_i_max. This is done to avoid integral wind-up. by default k_rf_p_kad_i_min and k_rf_p_kad_i_max are set to limit the integral component to +/- 2.5% of maximum RF.
+Next the new integral component value is evaluated to ensure it is within the bounds set by `k_rf_p_kad_i_min` and `k_rf_p_kad_i_max`. This is done to avoid integral wind-up. by default `k_rf_p_kad_i_min` and `k_rf_p_kad_i_max` are set to limit the integral component to +/- 2.5% of maximum RF.
 
     rf_p_kad_i = (short)rf_p_kad_i_[n+1];
 
-The new integral controller value is then written to rf_p_kad_i.
+The new integral controller value is then written to `rf_p_kad_i`.
 
     if (rf_wdk_ed_st != 0) {
       if ((int)rf_p_kad_i < -(int)k_rf_p_kad_wdk_ed_ibegr) {
@@ -435,6 +435,6 @@ The new integral controller value is then written to rf_p_kad_i.
     }
     return;
 
-If there is a WDK error which affects RF calculation then the use of the integral component is suspended. To avoid a sudden change in RF the integral controller is ramped to zero at the rate specified by k_rf_p_kad_wdk_ed_ibegr. rf_p_kad_i is evaluated to see whether it is positive or negative and accordingly k_rf_p_kad_wdk_ed_ibegr is subtracted from or added to the current rf_p_kad_i to progressively ramp it to zero each time the function runs.
+If there is a WDK error which affects RF calculation then the use of the integral component is suspended. To avoid a sudden change in `RF` the integral controller is ramped to zero at the rate specified by `k_rf_p_kad_wdk_ed_ibegr`. `rf_p_kad_i` is evaluated to see whether it is positive or negative and accordingly `k_rf_p_kad_wdk_ed_ibegr` is subtracted from or added to the current `rf_p_kad_i` to progressively ramp it to zero each time the function runs.
 
 Lastly the function returns.
