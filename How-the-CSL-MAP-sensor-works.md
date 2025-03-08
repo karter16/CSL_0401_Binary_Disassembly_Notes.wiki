@@ -37,10 +37,11 @@ void rf_calc(void) runs in the segment task and updates the final relative filli
 * **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum ml_720 value used in the calculation of DAM.
 
 ### Output Variables
-* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) 
-* **RF** (location: **0x00ffeeca**, units: **none**) 
-* **ML** (location: **0x00ffedd4**, units: **kg/hr**) 
-* **RF5** (location: **0x00ffedd8**, units: **none**) 
-* **TL** (location: **0x00ffedd2**, units: **ms**) 
-* **ml_720[]** (location: **0x00ffeeb8**, units: **kg/hr**) 
 * **DAM** (location: **0x00ff8080**, units: **none**) 
+* **ML** (location: **0x00ffedd4**, units: **kg/hr**) 
+* **ml_720[]** (location: **0x00ffeeb8**, units: **kg/hr**) 
+* **RF** (location: **0x00ffeeca**, units: **none**)
+* **RF5** (location: **0x00ffedd8**, units: **none**)  
+* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) 
+* **TL** (location: **0x00ffedd2**, units: **ms**) 
+
