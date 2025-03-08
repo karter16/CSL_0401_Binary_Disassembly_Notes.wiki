@@ -48,7 +48,7 @@ To understand how the CSL does it let's start at the end, and work backwards.
 * **rf_p_kad** (location: **0x00ffeeca**, units: **none**) 
 * **TL** (location: **0x00ffedd2**, units: **ms**) 
 
-## rf_calc() Code Listing
+## Code Listing
     void rf_calc(void)
     {
       int rf_filter_korr_tabg_fakt;
@@ -118,3 +118,5 @@ To understand how the CSL does it let's start at the end, and work backwards.
       DAM = (word)((int)((uint)N * (int)d_ml_720) / (int)(uint)ml_720_min);
       return;
     }
+
+## Code Walkthrough
