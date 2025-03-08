@@ -47,7 +47,7 @@ I haven't tried it out yet to see what it's like, but without having done so my 
 * **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by `m_720_map`, results in `RF`.
 * **ml_720_akt_zyl** (location: **0x00ffeec8**, units: **none**) used to track the current cylinder being evaluated for calculation of `ml_720[]`.
 * **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
-* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) `RF` from the AlphaN tables corrected by `TAN` and `P_UMG`.
+* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) `RF` from the AlphaN tables corrected by `TAN` (Intake air temperature) and `P_UMG` (ambient air pressure as measured by the sensor onboard the DME).
 * **rf_hfm1** (location: **0x00ffedea**, units: **none**) `RF` from `HFM1` (MAF sensor). This appears to be left over from BMW's development/tuning and is not able to be used.
 * **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) integral feedback loop component which is used to adjust `RF` based on the MAP pressure sensor readings and calculation of `m_720_map`.
 * **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**) `RF` adjustment factor based on current `TABG` (exhaust gas temperature).
