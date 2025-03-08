@@ -273,6 +273,71 @@ Which then provides for the calculation of `DAM` (Delta Air Mass) before the fun
 
 ## Code Listing
 
+    void rf_p_kad_i_calc(void)
+    {
+      uint rf_p_kad_i_fakt_temp;
+      ushort p_kvd_filter_temp;
+      int rf_p_kad_i_10ms;
+      int rf_p_kad_diff;
+      int rf_p_kad_i_[n+1];
+  
+      if ((((((k_rf_p_kad_tmot_min < TMOT) && ((ZUSTAND_MOTOR & (LL|TL|VL)) != 0)) &&
+           ((KATH_ST & 0xf) == 0)) && (((VAN_ED_ST & 0xf0) == 0 && ((VAN_ED_ST & 0xf) == 0)))) &&
+           ((P_UMG_DIAG_ST == error_free && ((rf_wdk_ed_st == 0 && ((RF_DYN_ST & 2) == 0)))))) &&
+           (((SSP_DIAG_ST & 2) == 0 && ((uint)k_rf_p_kad_n_start_exit_time_min <=
+           (uint)(SYS_TIMERTICS_COUNTER - n_start_exit_time) >> 10)))) {
+        rf_p_kad_i_st = rf_p_kad_i_st | 1;
+      }
+      else {
+        rf_p_kad_i_st = 0;
+      }
+      if ((rf_p_kad_i_st & 1) != 0) {
+        p_kvd_filter_temp = p_kvd_filter;
+        if ((short)p_kvd_filter < 0) {
+          p_kvd_filter_temp = 0;
+        }
+        rf_p_kad_i_fakt_temp = kfu_wint(&kf_rf_p_kad_i_fakt_n_p_kvd.sizeX,N,p_kvd_filter_temp);
+        rf_p_kad_i_fakt = (short)rf_p_kad_i_fakt_temp;
+        if (rf_p_kad_i_fakt == 0) {
+          rf_p_kad_i_st = rf_p_kad_i_st | 2;
+        }
+        else {
+          rf_p_kad_i_st = rf_p_kad_i_st & 0xfd;
+        }
+        if ((rf_p_kad_i_st & 2) == 0) {
+          rf_p_kad_diff = ((uint)rf_p_kad - (uint)RF) * 64;
+          rf_p_kad_i_10ms = (int)(rf_p_kad_diff * (rf_p_kad_i_fakt_temp & 0xffff)) >> 0x10;
+          if (rf_p_kad_i_10ms == 0) {
+            if (0 < rf_p_kad_diff) {
+              rf_p_kad_i_10ms = 1;
+            }
+            if (rf_p_kad_diff < 0) {
+              rf_p_kad_i_10ms = -1;
+            }
+          }
+          rf_p_kad_i_[n+1] = rf_p_kad_i + rf_p_kad_i_10ms;
+          if (rf_p_kad_i_[n+1] < k_rf_p_kad_i_min) {
+            rf_p_kad_i_[n+1] = (int)k_rf_p_kad_i_min;
+          }
+          if (k_rf_p_kad_i_max < rf_p_kad_i_[n+1]) {
+            rf_p_kad_i_[n+1] = (int)k_rf_p_kad_i_max;
+          }
+          rf_p_kad_i = (short)rf_p_kad_i_[n+1];
+        }
+      }
+      if (rf_wdk_ed_st != 0) {
+        if ((int)rf_p_kad_i < -(int)k_rf_p_kad_wdk_ed_ibegr) {
+          rf_p_kad_i = k_rf_p_kad_wdk_ed_ibegr + rf_p_kad_i;
+          return;
+        }
+        if (k_rf_p_kad_wdk_ed_ibegr < rf_p_kad_i) {
+          rf_p_kad_i = rf_p_kad_i - k_rf_p_kad_wdk_ed_ibegr;
+          return;
+        }
+        rf_p_kad_i = 0;
+      }
+      return;
+    }
 
 ## Code Walkthrough
 
