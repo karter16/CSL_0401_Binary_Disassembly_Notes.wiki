@@ -1,22 +1,24 @@
+# Overview
+
 The CSL variant of the E46 M3 utilizes a Manifold Absolute Pressure (MAP) sensor attached to a modified secondary air rail, rather than a MAF sensor in the intake elbow of the airbox. The reason for this is that the MAF sensor limits the cross-sectional area of the intake, and by switching to a MAP-based approach BMW were able to significantly increase the cross-sectional area of the intake on the CSL airbox.
 
 This change of course necessitates a different approach to some of the DME code. Specifically to the way RF (Relative Filling) is calculated.
 
-### What is Relative Filling?
+## What is Relative Filling?
 Relative Filling is the amount of air and fuel entering the cylinders. An RF value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, RF is used widely by the DME.
 
-### How is Relative Filling calculated by a normal M3 with a MAF sensor?
+## How is Relative Filling calculated by a normal M3 with a MAF sensor?
 For the normal M3, ML (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with rf_ml_const and N(rpm) to calculate RF.
 
-### How is Relative Filling calculated by a CSL with a MAP sensor?
+## How is Relative Filling calculated by a CSL with a MAP sensor?
 For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure ML.
 To understand how the CSL does it let's start at the end, and work backwards.
 
 
-## rf_calc()
+# rf_calc()
 `void rf_calc(void)` runs in the segment task and updates the final relative filling (RF) value.
 
-### Input Variables
+## Input Variables
 * **m_720_map** (location: **0x00ffeee4**, units: **grams**) the total mass of air in the current cylinder charges for 720 degrees of crankshaft rotation (1 cycle).
 * **m_norm** (location: **0x00ffeeb4**, units: **grams**) the total mass of air the cylinders can hold at reference temperature (293K) and pressure (955mbar).
 * **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by m_720_map, results in RF.
@@ -30,13 +32,13 @@ To understand how the CSL does it let's start at the end, and work backwards.
 * **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) error status byte which tracks if there are any WDK errors which impact RF calculation.
 * **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**) engine status (e.g. ignition, starting, idle, partial load, full load, etc.).
 
-### Input Parameters
+## Input Parameters
 * **k_ml_start** (location: **0xe5ea**, units: **kg/hr**) constant ML value to be used when the motor is starting
 * **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how RF is calculated.
 * **k_rf_start** (location: **0xe5e8**, units: **none**) constant RF value to be used when the motor is starting.
 * **K_HFM_ML_SEG_MIN** (location: **0xe5e6**, units: **kg/hr**) minimum ml_720 value used in the calculation of DAM.
 
-### Output Variables
+## Output Variables
 * **DAM** (location: **0x00ff8080**, units: **none**) 
 * **ML** (location: **0x00ffedd4**, units: **kg/hr**) 
 * **ml_720[]** (location: **0x00ffeeb8**, units: **kg/hr**) 
