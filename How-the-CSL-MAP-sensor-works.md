@@ -269,7 +269,7 @@ Which then provides for the calculation of `DAM` (Delta Air Mass) before the fun
 * **k_rf_p_kad_wdk_ed_ibegr** (location: **0xe5f2**, units: **none**) In the event that there is a WDK error rf_p_kad_i is ramped to zero at the rate of k_rf_p_kad_wdk_ed_ibegr per 10ms.
 
 ## Output Variables
-* **VarName** (location: **0x0**, units: **none**)  
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for RF correction based on MAP sensor. This is both an input (n-1) and output (n). 
 
 ## Code Listing
 
