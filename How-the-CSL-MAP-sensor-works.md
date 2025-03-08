@@ -51,7 +51,7 @@ To understand how the CSL does it let's start at the end, and work backwards.
 ## Code Listing
     void rf_calc(void)
     {
-      int rf_filter_korr_tabg_fakt;
+      int rf_filter_korr_tabg;
       int rf_p_kad_i_temp;
       ushort ml_720_min;
       short d_ml_720;
@@ -62,11 +62,11 @@ To understand how the CSL does it let's start at the end, and work backwards.
         if (rf_wdk_ed_st == 0) {
           if ((k_rf_cfg & 1) == 0) {
             if ((k_rf_cfg & 4) == 0) {
-              rf_filter_korr_tabg_fakt = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
-              if (rf_filter_korr_tabg_fakt < 0) {
-                rf_filter_korr_tabg_fakt = rf_filter_korr_tabg_fakt + 0x3ff;
+              rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+              if (rf_filter_korr_tabg < 0) {
+                rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
               }
-              RF = (ushort)(rf_filter_korr_tabg_fakt >> 10);
+              RF = (ushort)(rf_filter_korr_tabg >> 10);
               if ((k_rf_cfg & 0x10) != 0) {
                 rf_p_kad_i_temp = (int)rf_p_kad_i;
                 if (rf_p_kad_i < 0) {
@@ -85,11 +85,11 @@ To understand how the CSL does it let's start at the end, and work backwards.
         }
         else {
           if (rf_wdk_ed_st == 1) {
-            rf_filter_korr_tabg_fakt = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
-            if (rf_filter_korr_tabg_fakt < 0) {
-              rf_filter_korr_tabg_fakt = rf_filter_korr_tabg_fakt + 0x3ff;
+            rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+            if (rf_filter_korr_tabg < 0) {
+              rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
             }
-            RF = (ushort)(rf_filter_korr_tabg_fakt >> 10);
+            RF = (ushort)(rf_filter_korr_tabg >> 10);
           }
         }
         ML = (word)(((uint)N * ((int)((uint)RF * (uint)m_norm) / 1000)) / 25000);
@@ -120,3 +120,68 @@ To understand how the CSL does it let's start at the end, and work backwards.
     }
 
 ## Code Walkthrough
+    rf_p_kad = (ushort)(((uint)m_norm_fakt * (int)m_720_map) / 65535);
+
+The function starts by calculating rf_p_kad which is relative filling calculated based purely on current manifold absolute pressure from p_kad (MAP sensor pressure). m_norm_fakt (1/grams) is multiplied by m_720_map (grams) and divided by 65535 as a conversion factor to get relative filling.
+
+    if ((ZUSTAND_MOTOR & Start) == 0) {
+        RF = rf_p_kad;
+
+The current state of the motor is checked and if the motor is not currently starting then RF is set to rf_p_kad.
+
+    if (rf_wdk_ed_st == 0) {
+      if ((k_rf_cfg & 1) == 0) {
+        if ((k_rf_cfg & 4) == 0) {
+          rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+
+A series of conditions are checked. Firstly rf_wdk_ed_st is tested to ensure that no WDK errors that would impact the accurate calculation of RF exist. Provided that is successful k_rf_cfg bits 0 and 2 are checked. If they are both 0, then rf_filter_korr (RF from AlphaN) is multiplied by rf_tabg_faktor (adjustment to RF based on TABG (exhaust gas temperature) and stored in the local variable rf_filter_korr_tabg.
+
+    if (rf_filter_korr_tabg < 0) {
+      rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
+    }
+    RF = (ushort)(rf_filter_korr_tabg >> 10);
+
+rf_filter_korr_tabg is checked to ensure it's not negative, if it is an offset is applied (which effectively disappears when rf_filter_korr_tabg is right shifted by 10 to obtain RF). 
+
+    if ((k_rf_cfg & 0x10) != 0) {
+      rf_p_kad_i_temp = (int)rf_p_kad_i;
+      if (rf_p_kad_i < 0) {
+        rf_p_kad_i_temp = rf_p_kad_i_temp + 0x3f;
+      }
+      RF = (short)(rf_p_kad_i_temp >> 6) + RF;
+      if ((short)RF < 0) {
+        RF = 0;
+      }
+    }
+
+k_rf_cfg is again checked and if bit 4 is set then RF is adjusted by rf_p_kad_i (integral controller component). rf_p_kad_i is checked to ensure it's not negative and an offset is applied if required (again which disappears when rf_p_kad_i is right shifted by 6). RF (tabg adjusted) is added to rf_p_kad_i to obtain a final RF value (which is adjusted based on MAP sensor). RF is checked to ensure it's not negative, and if it is it's set to zero (can't have negative RF).
+
+    else {
+      RF = rf_hfm1;
+    }
+
+If k_rf_cfg bit 2 was not set to 0 then instead RF is obtained from rf_hfm1 which is RF calculated based on MAF sensor. The 0401 program retains this option (presumably from BMW's development and testing), however it is not useable in practice as the CSL has no MAF sensor and the HFM1 A/D converter is repurposes for the CSL intake flap potentiometer.
+
+    else {
+      if (rf_wdk_ed_st == 1) {
+        rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+        if (rf_filter_korr_tabg < 0) {
+          rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
+        }
+        RF = (ushort)(rf_filter_korr_tabg >> 10);
+      }
+    }
+
+If a WDK error does exist which impacts RF calculation then RF is derived directly from rf_filter_korr (RF from AlphaN) adjusted by rf_tabg_faktor.
+
+    ML = (word)(((uint)N * ((int)((uint)RF * (uint)m_norm) / 1000)) / 25000);
+
+Next ML (air mass flow) is calculated using the RF value we've just calculated.
+
+    else {
+        RF = k_rf_start;
+        ML = k_ml_start;
+      }
+
+If the motor is currently starting then RF and ML are set to default values as specified in k_rf_start and k_ml_start respectively.
+
