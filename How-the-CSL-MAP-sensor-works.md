@@ -239,3 +239,40 @@ If the motor is currently starting then `RF` and `ML` are set to default values 
 Which then provides for the calculation of `DAM` (Delta Air Mass) before the function returns.
 
 
+# rf_p_kad_i_calc()
+`void rf_p_kad_i_calc(void)` runs in the 10ms task and updates the integral component controller rf_p_kad_i which is an error correction between nominal RF (from AlphaN) and actual measured RF based on the CSL's MAP sensor.
+
+## Input Variables
+* **TMOT** (location: **0x000ffedda**, units: **degrees C**)
+* **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**) engine status (e.g. ignition, starting, idle, partial load, full load, etc.).
+* **KATH_ST** (location: **0x00ff8237**, units: **status byte**) Activation flags for catalyst heating of the function modules.
+* **VAN_ED_ST** (location: **0x00ff81f2**, units: **status byte**) Vanos error status byte.
+* **P_UMG_DIAG_ST** (location: **0x00ffed3a**, units: **status byte**) P_UMG diagnostic status byte.
+* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) Identifies WDK errors that impact RF calculation, this value is zero if there are no issues.
+* **RF_DYN_ST** (location: **0x00ff807f**, units: **status byte**) RF Dynamics status byte.
+* **SSP_DIAG_ST** (location: **0x00ffe969**, units: **status byte**) Secondary air pump diagnostic status byte.
+* **SYS_TIMERTICS_COUNTER** (location: **0x00ffe500**, units: **ms**) Current system timer - measured in ms.
+* **n_start_exit_time** (location: **0x00ffe8f4**, units: **ms**) Time since Motor left n_start_exit (motor RPM reached a speed at which the motor is considered to have started and reached idle).
+* **rf_p_kad_i_st** (location: **0x00ffeed6**, units: **status byte**) Status byte used by rf_p_kad_i_calc() to manage flow of the function.
+* **p_kvd_filter** (location: **0x00ffee0c**, units: **mbar**) Manifold vacuum pressure measured in mbar.
+* **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
+* **rf_p_kad** (location: **0x00ffeeca**, units: **none**) RF calculated directly based on the MAP sensor.
+* **RF** (location: **0x00ffeeca**, units: **none**) Relative Filling.
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) Integral component for RF correction based on MAP sensor. This is both an input (n-1) and output (n).
+
+## Input Parameters
+* **k_rf_p_kad_tmot_min** (location: **0xe5ec**, units: **degrees C**) Minimum TMOT (motor temperature) required for rf_p_kad_i to be updated.
+* **k_rf_p_kad_n_start_exit_time_min** (location: **0xe5ed**, units: **ms**) Minimum amount of time that must have passed since n_start_exit in order for rf_p_kad_i to be updated.
+* **kf_rf_p_kad_i_fakt_n_p_kvd** (location: **0xe638**, units: **none**) Table which returns rf_p_kad_i_fakt based on inputs of N and p_kvd. This is what drives updating of p_kad_i_fakt being active in partial load situations.
+* **k_rf_p_kad_i_min** (location: **0xe5ee**, units: **none**) The minimum (maximum negative) value that the integral component controller can sum to.
+* **k_rf_p_kad_i_max** (location: **0xe5f0**, units: **none**) The maximum value that the integral component controller can sum to.
+* **k_rf_p_kad_wdk_ed_ibegr** (location: **0xe5f2**, units: **none**) In the event that there is a WDK error rf_p_kad_i is ramped to zero at the rate of k_rf_p_kad_wdk_ed_ibegr per 10ms.
+
+## Output Variables
+* **VarName** (location: **0x0**, units: **none**)  
+
+## Code Listing
+
+
+## Code Walkthrough
+
