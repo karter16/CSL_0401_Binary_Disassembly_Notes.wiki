@@ -7,7 +7,18 @@ This change of course necessitates a different approach to some of the DME code.
 ## TL;DR
 Okay I want to know how the MAP sensor works but there's no way I'm reading all that. What's the quick summary?
 
-By default the CSL software uses the MAP sensor to determine the actual pressure in the air intake and from that the actual mass of air entering the cylinders. The DME then uses this information to 
+By default the CSL software uses the MAP sensor to determine the actual pressure in the air intake and from that the actual mass of air entering the cylinders. The DME then uses this information to calculate the difference between the actual RF as measured by the MAP sensor and the nominal RF from the AlphaN table. This difference is fed as an integral component controller (look up PID controllers for more background) to correct error between the RF from AlphaN and actual RF from the MAP sensor. The integral controller is active in part-throttle, low to midrange RPM and 'locks' under heavier load/high RPM (e.g. it locks to whatever the last integral value was, but still affects the final RF).
+
+So what does that mean? Let's see what this means for a couple of the common misconceptions about the CSL MAP sensor:
+
+**Misconception 1: The MAP sensor is only used when there is an error with the throttle position sensor.**
+This is false. The MAP sensor is used in the calculation of RF under the normal operating state situation.
+
+**Misconception 2: The MAP sensor only affects the RF output by a max of 2.5% - it's so small it's irrelevant.**
+This is also false. The integral component controller is limited to prevent integral wind-up which is a condition where the integral component ramps to infinity without being able to reduce error to zero. Where the 2.5% misconception has come from is that the integral component is limited to +/- 2.5% of maximum RF. E.g. if you consider that RF can be a value anywhere from 0 to 100, the integral controller component is limited to +/- 2.5% of 100. It is not 2.5% of current RF, but max RF. That means that at a point in time if the current RF from AlphaN is evaluated to be 10, then the integral component can correct the final RF to be anywhere between 7.5 and 12.5 which is 25% of the current RF both up and down, e.g. the range is 50% of current RF. This is not a small, insignificant, adjustment, it is crucial to smooth drivability. Hopefully this now makes more sense as to why cars with MAP sensors perform so badly when the MAP sensor is disconnected or exposed to ambient pressure.
+
+
+## I have some questions. 
 
 ### What is Relative Filling?
 Relative Filling is the amount of air and fuel entering the cylinders. An `RF` value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, `RF` is used widely by the DME.
