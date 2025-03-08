@@ -14,7 +14,7 @@ To understand how the CSL does it let's start at the end, and work backwards.
 
 
 ## rf_calc()
-void rf_calc(void) runs in the segment task and updates the final relative filling (RF) value.
+`void rf_calc(void)` runs in the segment task and updates the final relative filling (RF) value.
 
 ### Input Variables
 * **m_720_map** (location: **0x00ffeee4**, units: **grams**) the total mass of air in the current cylinder charges for 720 degrees of crankshaft rotation (1 cycle).
