@@ -17,21 +17,20 @@ To understand how the CSL does it let's start at the end, and work backwards.
 void rf_calc(void) runs in the segment task and updates the final relative filling (RF) value.
 
 ### Input Variables
-* **m_720_map** (location: **0x00ffeee4**, units: **grams**)
-* **m_norm** (location: **0x00ffeeb4**, units: **grams**)
-* **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**)
-* **N** (location: **0x00ffedce**, units: **rev/min**)
-* **num_cylinders** (location: **0x00ffe540**, **units: none**)
-* **rf_filter_korr** (location: **0x00ffedee**, **units: none**)
-* **rf_hfm1** (location: **0x00ffedea**, units: **none**)
-* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**)
-* **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**)
-* **RF_TI_CONST** (location: **0x00ff81c8**, units: **none**)
-* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**)
-* **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**)
+* **m_720_map** (location: **0x00ffeee4**, units: **grams**) the total mass of air in the current cylinder charges for 720 degrees of crankshaft rotation (1 cycle).
+* **m_norm** (location: **0x00ffeeb4**, units: **grams**) the total mass of air the cylinders can hold at reference temperature (293K) and pressure (955mbar).
+* **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by m_720_map, results in RF.
+* **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
+* **num_cylinders** (location: **0x00ffe540**, **units: none**) the number of cylinders the engine has. This is hardcoded in the 0401 program code rather than stored as a parameter.
+* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) RF from the AlphaN tables corrected by TAN and P_UMG.
+* **rf_hfm1** (location: **0x00ffedea**, units: **none**) RF from HFM1 (MAF sensor). This appears to be left over from BMW's development/tuning and is not able to be used.
+* **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) integral feedback loop component which is used to adjust RF based on the MAP pressure sensor readings and calculation of m_720_map.
+* **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**) RF adjustment factor based on current TABG (exhaust gas temperature)
+* **RF_TI_CONST** (location: **0x00ff81c8**, units: **none**) used in the calculation of TL (load signal).
+* **rf_wdk_ed_st** (location: **0x00ff807e**, units: **status byte**) error status byte which tracks if there are any WDK errors which impact RF calculation.
+* **ZUSTAND_MOTOR** (location: **0x00ffe8e2**, units: **status byte**) engine status (e.g. ignition, starting, idle, partial load, full load, etc.)
 
 ### Input Parameters
-* k_ml_start 
-* k_rf_cfg
-* k_rf_start
-* 
+* **k_ml_start** (location: **0xe5ea**, units: **kg/hr**) constant ML value to be used when the motor is starting
+* **k_rf_cfg** (location: **0xe5e4**, units: **config byte**) used to configure how RF is calculated.
+* **k_rf_start** (location: **0xe5e8**, units: **none**) constant RF value to be used when the motor is starting
