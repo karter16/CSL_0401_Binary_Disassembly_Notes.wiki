@@ -4,6 +4,11 @@ The CSL variant of the E46 M3 utilizes a Manifold Absolute Pressure (MAP) sensor
 
 This change of course necessitates a different approach to some of the DME code. Specifically to the way RF (Relative Filling) is calculated.
 
+## TL;DR
+Okay I want to know how the MAP sensor works but there's no way I'm reading all that. What's the quick summary?
+
+By default the CSL software uses the MAP sensor to determine the actual pressure in the air intake and from that the actual mass of air entering the cylinders. The DME then uses this information to 
+
 ### What is Relative Filling?
 Relative Filling is the amount of air and fuel entering the cylinders. An `RF` value of 100% represents the theoretical maximum charge of fuel and air. Once calculated, `RF` is used widely by the DME.
 
@@ -11,8 +16,7 @@ Relative Filling is the amount of air and fuel entering the cylinders. An `RF` v
 For the normal M3, `ML` (air mass) is taken directly from the HFM1 (MAF) sensor and then used, along with `rf_ml_const` and `N`(rpm) to calculate `RF`.
 
 ### How is Relative Filling calculated by a CSL with a MAP sensor?
-For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure `ML`.
-To understand how the CSL does it let's start at the end, and work backwards.
+For the CSL the calculation of RF is more complicated because we have lost the MAF sensor and with it the ability to directly measure `ML`. To understand how the CSL does it let's start at the end, and work backwards.
 
 
 # rf_calc()
