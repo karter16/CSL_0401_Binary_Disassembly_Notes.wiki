@@ -4,6 +4,11 @@ The CSL variant of the E46 M3 utilizes a Manifold Absolute Pressure (MAP) sensor
 
 This change of course necessitates a different approach to some of the DME code. Specifically to the way RF (Relative Filling) is calculated.
 
+## Acknowledgments
+A big thank you to M3Power_E36 @ NAM3Forum.com for their [excellent analysis and documentation](https://nam3forum.com/forums/forum/special-interests/coding-tuning/287069-csl-0401-program-binary-disassembly-notes?p=295331#post295331) of the calculations that go into determining RF based on the MAP sensor. Without this I would not have been able to produce this page.
+
+Another big thank you to bmwfnatic @ NAM3Forum.com for all their help and guidance with disassembly, again without this help and support I wouldn't have got this far.
+
 ## TL;DR
 Okay I want to know how the MAP sensor works but there's no way I'm reading all that. What's the quick summary?
 
