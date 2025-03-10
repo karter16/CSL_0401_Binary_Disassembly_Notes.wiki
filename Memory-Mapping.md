@@ -12,5 +12,5 @@ The SIM manages the following spaces
 
 | Start Address | Block Size | End Address | Chip Select | Notes |
 |---------------|------------|-------------|-------------|-------|
-| 0x00ff8000    | 0x800      | 0x00ff87ff  | CS5         | Given the alignment in variables between master and slave in this address space my suspicion is that the SIM is used to provide a synced memory space between Master and Slave - TBC|
+| 0x00ff8000    | 0x800      | 0x00ff87ff  | CS5         | This is the Dual Ported RAM referred to in the Funktionsrahmen. CS5 of the SIM provides a shared RAM that the Master and Slave CPUs can both access for the purposes of sharing information.|
 | 
