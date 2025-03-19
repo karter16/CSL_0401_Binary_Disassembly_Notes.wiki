@@ -47,7 +47,7 @@ I haven't tried it out yet to see what it's like, but without having done so my 
 * **m_norm_fakt** (location: **0x00ffeeb6**, units: **1/grams**) a faktor calculated from m_norm which, when multiplied by `m_720_map`, results in `RF`.
 * **ml_720_akt_zyl** (location: **0x00ffeec8**, units: **none**) used to track the current cylinder being evaluated for calculation of `ml_720[]`.
 * **N** (location: **0x00ffedce**, units: **rev/min**) the current engine speed.
-* **rf_filter_korr** (location: **0x00ffedee**, **units: none**) `RF` from the AlphaN tables corrected by `TAN` (Intake air temperature) and `P_UMG` (ambient air pressure as measured by the sensor onboard the DME).
+* **rf_alpha_n** (location: **0x00ffedee**, **units: none**) `RF` from the AlphaN tables corrected by `TAN` (Intake air temperature) and `P_UMG` (ambient air pressure as measured by the sensor onboard the DME).
 * **rf_hfm1** (location: **0x00ffedea**, units: **none**) `RF` from `HFM1` (MAF sensor). This appears to be left over from BMW's development/tuning and is not able to be used.
 * **rf_p_kad_i** (location: **0x00ffeed8**, units: **none**) integral feedback loop component which is used to adjust `RF` based on the MAP pressure sensor readings and calculation of `m_720_map`.
 * **rf_tabg_faktor** (location: **0x00ffeea6**, units: **none**) `RF` adjustment factor based on current `TABG` (exhaust gas temperature).
@@ -85,7 +85,7 @@ I haven't tried it out yet to see what it's like, but without having done so my 
         if (rf_wdk_ed_st == 0) {
           if ((k_rf_cfg & 1) == 0) {
             if ((k_rf_cfg & 4) == 0) {
-              rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+              rf_filter_korr_tabg = (uint)rf_alpha_n * (uint)rf_tabg_faktor;
               if (rf_filter_korr_tabg < 0) {
                 rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
               }
@@ -108,7 +108,7 @@ I haven't tried it out yet to see what it's like, but without having done so my 
         }
         else {
           if (rf_wdk_ed_st == 1) {
-            rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+            rf_filter_korr_tabg = (uint)rf_alpha_n * (uint)rf_tabg_faktor;
             if (rf_filter_korr_tabg < 0) {
               rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
             }
@@ -155,9 +155,9 @@ The current state of the motor is checked and if the motor is not currently star
     if (rf_wdk_ed_st == 0) {
       if ((k_rf_cfg & 1) == 0) {
         if ((k_rf_cfg & 4) == 0) {
-          rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+          rf_filter_korr_tabg = (uint)rf_alpha_n * (uint)rf_tabg_faktor;
 
-A series of conditions are checked. Firstly `rf_wdk_ed_st` is tested to ensure that no WDK errors that would impact the accurate calculation of `RF` exist. Provided that is successful `k_rf_cfg` bits 0 and 2 are checked. If they are both 0, then `rf_filter_korr` (RF from AlphaN) is multiplied by `rf_tabg_faktor` (adjustment to `RF` based on `TABG` (exhaust gas temperature) and stored in the local variable `rf_filter_korr_tabg`.
+A series of conditions are checked. Firstly `rf_wdk_ed_st` is tested to ensure that no WDK errors that would impact the accurate calculation of `RF` exist. Provided that is successful `k_rf_cfg` bits 0 and 2 are checked. If they are both 0, then `rf_alpha_n` (RF from AlphaN) is multiplied by `rf_tabg_faktor` (adjustment to `RF` based on `TABG` (exhaust gas temperature) and stored in the local variable `rf_filter_korr_tabg`.
 
     if (rf_filter_korr_tabg < 0) {
       rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
@@ -187,7 +187,7 @@ If `k_rf_cfg` bit 2 was not set to 0 then instead `RF` is obtained from `rf_hfm1
 
     else {
       if (rf_wdk_ed_st == 1) {
-        rf_filter_korr_tabg = (uint)rf_filter_korr * (uint)rf_tabg_faktor;
+        rf_filter_korr_tabg = (uint)rf_alpha_n * (uint)rf_tabg_faktor;
         if (rf_filter_korr_tabg < 0) {
           rf_filter_korr_tabg = rf_filter_korr_tabg + 0x3ff;
         }
@@ -195,7 +195,7 @@ If `k_rf_cfg` bit 2 was not set to 0 then instead `RF` is obtained from `rf_hfm1
       }
     }
 
-If a WDK error does exist which impacts `RF` calculation then `RF` is derived directly from `rf_filter_korr` (RF from AlphaN) adjusted by `rf_tabg_faktor`.
+If a WDK error does exist which impacts `RF` calculation then `RF` is derived directly from `rf_alpha_n` (RF from AlphaN) adjusted by `rf_tabg_faktor`.
 
     ML = (word)(((uint)N * ((int)((uint)RF * (uint)m_norm) / 1000)) / 25000);
 
